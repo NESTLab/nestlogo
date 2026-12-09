@@ -16,6 +16,8 @@ Variants (see TIMELINES):
   full   ~9 s   the complete animation
   sting  ~3 s   fast version for the start of a video
   outro  ~14 s  full animation + a caption line and a long hold for end screens
+  flip   ~3 s   starts on the full logo with a white grid; only the orange flip
+  grid   ~3 s   same as flip, but only the grid on its blue square (no text)
 
 Usage:
   python3 render_intro.py                # all variants and formats into ./out
@@ -130,6 +132,20 @@ TIMELINES = {
                   bg=(3.4, 4.0), extend=(4.2, 5.5), title=(5.6, 6.3),
                   sub=(6.5, 7.2), caption=(7.5, 8.2), lift=0.35, stagger=1.0,
                   duration=14.0),
+    # Flip, ~3 s: opens on the full logo with an all-white aligned grid; only
+    # the top-right square turns orange and flips. The earlier steps are
+    # placed before t=0, so they are already complete on the first frame.
+    "flip": dict(appear=(-10.0, -9.5), gather=(-9.0, -8.0), orange=(0.8, 1.5),
+                 bg=(-7.0, -6.5), extend=(-6.0, -5.0), title=(-4.0, -3.5),
+                 sub=(-3.0, -2.5), caption=None, lift=0.0, stagger=1.0,
+                 duration=3.0),
+    # Grid, ~3 s: like "flip", but only the grid on its blue square. The
+    # extension and the text are scheduled after the end of the clip, so the
+    # background stays square and the camera stays on it.
+    "grid": dict(appear=(-10.0, -9.5), gather=(-9.0, -8.0), orange=(0.8, 1.5),
+                 bg=(-7.0, -6.5), extend=(100.0, 101.0), title=(100.0, 101.0),
+                 sub=(100.0, 101.0), caption=None, lift=0.0, stagger=1.0,
+                 duration=3.0),
 }
 CAPTION_SIZE = 40.0   # logo units (the subtitle is ~33)
 CAPTION_GAP = 0.55    # caption baseline, in logo heights below the logo

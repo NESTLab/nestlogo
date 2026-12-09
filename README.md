@@ -14,6 +14,8 @@ The script renders three variants:
 | `sting` | 3 s | Start of a video |
 | `full`  | 9 s | Complete animation |
 | `outro` | 14 s | End of a video, with the web address under the logo and a long hold for end screens |
+| `flip`  | 3 s | Starts on the full logo with an all-white grid; the top-right square turns orange and flips |
+| `grid`  | 3 s | Same as `flip`, but only the grid on its blue square, without the text |
 
 Each variant comes in landscape (1920×1080) and portrait (1080×1920), as an H.264 MP4 on black and as a ProRes 4444 MOV with a transparent background (`_alpha`).
 
@@ -46,7 +48,7 @@ pip3 install pycairo numpy
 
    | Option | Effect |
    |--------|--------|
-   | `--variant sting` | Render only one variant (`sting`, `full` or `outro`). Repeat it for more than one. |
+   | `--variant sting` | Render only one variant (`sting`, `full`, `outro`, `flip` or `grid`). Repeat it for more than one. |
    | `--only portrait` | Render only one format (`landscape` or `portrait`). |
    | `--no-alpha` | Skip the transparent ProRes versions. |
    | `--caption "www.nestlab.com"` | Text shown under the logo in the outro. |
